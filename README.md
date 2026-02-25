@@ -1,3 +1,9 @@
+```### Notes for Developers
+1. Why invest !=software +=hardware&software
+2. Not Penalizing but ensuring safety and avoid timeloss(day loss) from SeriousIncidents
+3. Zones capture. Vehicle zone and no vehicle zone
+
+```
 # 🔒 Warehouse PPE Detection — Screen Overlay
 
 A **non-invasive** real-time PPE (Personal Protective Equipment) compliance monitor.  
