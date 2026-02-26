@@ -3,6 +3,11 @@
 2. Not Penalizing but ensuring safety and avoid timeloss(day loss) from SeriousIncidents
 3. Zones capture. Vehicle zone and no vehicle zone
 
+TO DO:
+1. Everything working. All 5 detections. 
+2. Designate zone for multiple cameras. Yellow Zone, Green Zone, Blue Zone etc so that only 1 violation is raised at a time
+3. Capture mutliple violations and assign them as 1 violation using another model. Batch the 5min worth of violations and decide on only 1 image. 
+
 ```
 # 🔒 Warehouse PPE Detection — Screen Overlay
 
