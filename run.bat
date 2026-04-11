@@ -1,32 +1,36 @@
 @echo off
-title PPE Overlay Monitor
-echo ============================================
-echo   Warehouse PPE Overlay - Starting...
-echo ============================================
+cd /d "%~dp0"
+setlocal
+title FactoryCV - PPE Monitor
+echo ============================================================
+echo   FactoryCV Warehouse PPE Monitor
+echo ============================================================
 echo.
 
-:: Check if venv exists and works
-if not exist "%~dp0venv\Scripts\python.exe" (
-    echo [!] Virtual environment not found.
-    echo     Run setup.bat first to create it.
+if not exist "venv\Scripts\python.exe" (
+    echo [ERROR] Virtual environment not found.
+    echo         Run setup.bat first, then try again.
     echo.
     pause
     exit /b 1
 )
 
-:: Test that the venv python actually works (catches copied-from-another-machine venvs)
-"%~dp0venv\Scripts\python.exe" -c "print()" >nul 2>&1
+"venv\Scripts\python.exe" -c "print()" >nul 2>&1
 if errorlevel 1 (
-    echo [!] Virtual environment is broken (probably copied from another machine^).
-    echo     Run setup.bat again — it will fix this automatically.
+    echo [ERROR] Virtual environment is broken.
+    echo         Run setup.bat again to fix automatically.
     echo.
     pause
     exit /b 1
 )
 
-:: Run using the venv Python
-"%~dp0venv\Scripts\python.exe" "%~dp0ppe_overlay.py" %*
+echo Starting FactoryCV...
+echo (First run downloads AI model ~100MB - internet required)
+echo.
+
+"venv\Scripts\python.exe" "src\ppe_overlay.py" %*
 
 echo.
-echo Session ended. Press any key to close.
-pause >nul
+echo Session ended.
+pause
+endlocal
